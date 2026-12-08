@@ -1,8 +1,8 @@
 [
   {
     "file": "docs/screens/follow-drawer.png",
-    "bytes": 541343,
-    "sha256": "bbe69f84b0010d5c1ed81a30aece6f3279d714fb842573aa6c525c5f9a33c1ce"
+    "bytes": 553324,
+    "sha256": "8fbc10753fbc4e2b19f21c7ff8308a38ec12d4763106038a3125e303220be236"
   },
   {
     "file": "docs/screens/overdue-badge.png",
@@ -41,8 +41,8 @@
   },
   {
     "file": "evidence/follow-drawer.png",
-    "bytes": 541343,
-    "sha256": "bbe69f84b0010d5c1ed81a30aece6f3279d714fb842573aa6c525c5f9a33c1ce"
+    "bytes": 553324,
+    "sha256": "8fbc10753fbc4e2b19f21c7ff8308a38ec12d4763106038a3125e303220be236"
   },
   {
     "file": "evidence/overdue-badge.png",

@@ -1,5 +1,5 @@
 ﻿
- RUN  v2.1.3 E:/AI接单/Clawhunt-4/delivery/work/2373
+ RUN  v2.1.3 .
 
  ✓ src/__tests__/mask-phone.test.ts > maskPhone 严格校验：整串必须是 11 位大陆手机号 > 11 位手机号保留后 4 位
  ✓ src/__tests__/mask-phone.test.ts > maskPhone 严格校验：整串必须是 11 位大陆手机号 > 15 位脏串整体打码，不露出尾号
@@ -14,219 +14,28 @@
  ✓ src/__tests__/ac4-public-pool.test.tsx > AC4 公海线索详情页手机号只显示后 4 位且有「领取」按钮 > 公海页显示 ****5678，且正文不含完整号码
  ✓ src/__tests__/ac4-public-pool.test.tsx > AC4 公海线索详情页手机号只显示后 4 位且有「领取」按钮 > 公海页只有「领取」按钮，不渲染跟进/报价等 Tab
  ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 给定初始 stage-check(目标第 4 阶段) 时 Popover 列出两条缺失条件
- ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 4 字时出现提示，且保存按钮仍可用（不阻止提交） 482ms
-stderr | src/__tests__/ac6-follow-drawer.test.tsx > AC6 抽屉完整字段：下次跟进时间与图片上传（最多 9 张） > 一次选择 10 张只接收 9 张，并提示「最多上传 9 张图片，已选 9 张」
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-System.Management.Automation.RemoteException
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 下界为 server_time 前 48 小时
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 49 小时前的日期时间不可选；48 小时整可选（严格早于才禁）
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 下界之前的日期（跨日/跨月）整日禁用
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 下界当天按 10:00 限制时分秒：早于 10 点的小时禁用，10 点及之后可用
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 非下界当天的日期不额外限制时分
- ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 抽屉内发生时间选择器默认值为服务器当前时间，并带 48 小时说明
+ ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 抽屉内发生时间选择器默认值为服务器当前时间，并带 48 小时说明 313ms
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 抽屉初始发生时间为服务器当前时间且未触发下界拒绝
-stderr | src/__tests__/ac6-follow-drawer.test.tsx > AC6 抽屉完整字段：下次跟进时间与图片上传（最多 9 张） > 删到 8 张后提示消失，并可继续加回 9 张
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
- ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 点击未到达的第 4 阶段触发 stage-check 并弹出 Popover
- ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 点击已完成阶段不弹出缺失条件 Popover
- ✓ src/__tests__/ac6-follow-drawer.test.tsx > AC6 抽屉完整字段：下次跟进时间与图片上传（最多 9 张） > 一次选择 10 张只接收 9 张，并提示「最多上传 9 张图片，已选 9 张」 309ms
+ ✓ src/__tests__/ac7-image-guard.test.tsx > AC7 图片类型校验：只按文件头放行 PNG/JPEG/WebP > 伪造的 image/svg+xml 与伪装成 PNG 的 HTML 都被拒绝，不生成预览 444ms
+ ✓ src/__tests__/ac7-image-guard.test.tsx > AC7 图片类型校验：只按文件头放行 PNG/JPEG/WebP > PNG 文件头通过并生成缩略图，GIF 被拒
+ ✓ src/__tests__/ac6-follow-drawer.test.tsx > AC6 抽屉完整字段：下次跟进时间与图片上传（最多 9 张） > 一次选择 10 张只接收 9 张，并提示「最多上传 9 张图片，已选 9 张」 487ms
  ✓ src/__tests__/ac6-follow-drawer.test.tsx > AC6 抽屉完整字段：下次跟进时间与图片上传（最多 9 张） > 删到 8 张后提示消失，并可继续加回 9 张
  ✓ src/__tests__/ac6-follow-drawer.test.tsx > AC6 抽屉完整字段：下次跟进时间与图片上传（最多 9 张） > 下次跟进时间默认 server_time + 24h，早于 server_time 时提交被拦截并给出说明
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-Warning: An update to Upload inside a test was not wrapped in act(...).
-System.Management.Automation.RemoteException
-When testing, code that causes React state updates should be wrapped into act(...):
-System.Management.Automation.RemoteException
-act(() => {
-  /* fire events that update state */
-});
-/* assert on the output */
-System.Management.Automation.RemoteException
-This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
-    at TdUpload (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\upload\upload.js:339:45)
-    at div
-    at div
-    at div
-    at div
-    at div
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\common\Portal.js:100:22
-    at Transition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\Transition.js:135:30)
-    at CSSTransition (E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\react-transition-group\cjs\CSSTransition.js:120:35)
-    at E:\AI接单\.cache\deps\js\0ae69a2d3ee7\node_modules\tdesign-react\lib\drawer\Drawer.js:171:50
-    at FollowDrawer (.\src\components\FollowDrawer.tsx:45:3)
-System.Management.Automation.RemoteException
- ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 边界：9 字仍提示，10 字提示消失（严格小于 10） 639ms
+ ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 点击未到达的第 4 阶段触发 stage-check 并弹出 Popover
+ ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 点击已完成阶段不弹出缺失条件 Popover
+ ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 4 字时出现提示，且保存按钮仍可用（不阻止提交） 555ms
+ ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 边界：9 字仍提示，10 字提示消失（严格小于 10） 612ms
  ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 纯空格 trim 后为 0 字，仍显示提示
- ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 提交回调携带 effective 标记：4 字为 false、10 字为 true，两者都允许提交 537ms
+ ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 提交回调携带 effective 标记：4 字为 false、10 字为 true，两者都允许提交 571ms
 
- Test Files  8 passed (8)
-      Tests  29 passed (29)
-   Start at  15:47:53
-   Duration  31.12s (transform 17.35s, setup 2.70s, collect 147.84s, tests 3.66s, environment 10.88s, prepare 1.86s)
+ Test Files  9 passed (9)
+      Tests  31 passed (31)
+   Start at  16:10:00
+   Duration  61.59s (transform 41.27s, setup 48.38s, collect 381.37s, tests 4.84s, environment 12.98s, prepare 2.57s)
 
 

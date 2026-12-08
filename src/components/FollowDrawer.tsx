@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Drawer, Select, Textarea, DatePicker, Upload, Button, Tag } from 'tdesign-react';
 import type { FollowDraft, FollowImage, FollowType, ClientLeadDetail } from '../types';
 import { countChars, isEffectiveFollowUp } from '../utils/text';
+import { guardImageFiles, IMAGE_ONLY_HINT } from '../utils/image-guard';
 import {
   isDateDisabled,
   disabledTimeFor,
@@ -95,7 +96,18 @@ export function FollowDrawer({
   const [nextAt, setNextAt] = useState<string>(initialNextAt ?? nextFollowDefault(lead.serverTime));
   const [images, setImages] = useState<FollowImage[]>(initialImages ?? []);
   const [imageOverflow, setImageOverflow] = useState(false);
+  const [imageReject, setImageReject] = useState<string | null>(null);
   const [nextReject, setNextReject] = useState<string | null>(null);
+
+  // 预览地址只在内存里，逐张删除或抽屉卸载时释放，避免泄漏
+  const urlsRef = useRef<Set<string>>(new Set());
+  useEffect(
+    () => () => {
+      urlsRef.current.forEach(url => URL.revokeObjectURL(url));
+      urlsRef.current.clear();
+    },
+    [],
+  );
 
   const chars = countChars(content);
   const effective = isEffectiveFollowUp(content);
@@ -137,17 +149,39 @@ export function FollowDrawer({
     setNextAt(next);
   };
 
-  const handleSelect = (files: any[]) => {
-    const incoming: IncomingImage[] = (files || []).map((f: any, i: number) => ({
-      name: f.name || `图片${i + 1}`,
-      thumb: f.url || '',
-    }));
+  const handleSelect = async (files: any[]) => {
+    const list: File[] = (files || []) as File[];
+    // 只认文件头的 PNG/JPEG/WebP，SVG（可带脚本）、GIF、HTML 等一律拒绝
+    const { accepted, rejected } = await guardImageFiles(list);
+    setImageReject(
+      rejected.length === 0
+        ? null
+        : IMAGE_ONLY_HINT + '（已拒绝 ' + rejected.length + ' 张：' + rejected.join('、') + '）',
+    );
+    if (accepted.length === 0) return;
+    const incoming: IncomingImage[] = accepted.map(file => {
+      const url = URL.createObjectURL(file);
+      urlsRef.current.add(url);
+      return { name: file.name, thumb: url };
+    });
     const next = mergeImages(images, incoming);
+    const keep = new Set(next.images.map(img => img.thumb));
+    urlsRef.current.forEach(url => {
+      if (!keep.has(url)) {
+        URL.revokeObjectURL(url);
+        urlsRef.current.delete(url);
+      }
+    });
     setImages(next.images);
     setImageOverflow(next.overflow);
   };
 
   const removeImage = (id: string) => {
+    const removed = images.find(img => img.id === id);
+    if (removed && urlsRef.current.has(removed.thumb)) {
+      URL.revokeObjectURL(removed.thumb);
+      urlsRef.current.delete(removed.thumb);
+    }
     const left = images.filter(img => img.id !== id);
     setImages(left);
     if (left.length <= MAX_IMAGES) setImageOverflow(false);
@@ -271,7 +305,7 @@ export function FollowDrawer({
           <Upload
             multiple
             max={MAX_IMAGES}
-            accept="image/*"
+            accept="image/png,image/jpeg,image/webp"
             autoUpload={false}
             requestMethod={() => Promise.resolve({ status: 'success' as const, response: {} })}
             onSelectChange={handleSelect}
@@ -279,6 +313,10 @@ export function FollowDrawer({
             <Button variant="outline">点击上传图片</Button>
           </Upload>
           <div className="ff-help">已选 {images.length} / {MAX_IMAGES} 张</div>
+          <div className="ff-help">仅支持 PNG / JPEG / WebP，文件类型按文件头校验</div>
+          {imageReject && (
+            <div className="ff-hint" data-testid="image-reject-hint" role="status">{imageReject}</div>
+          )}
           {imageOverflow && (
             <div className="ff-hint" data-testid="image-overflow-hint" role="status">
               最多上传 {MAX_IMAGES} 张图片，已选 {images.length} 张

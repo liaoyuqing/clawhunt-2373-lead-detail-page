@@ -22,8 +22,13 @@ AC4 | 号码脱敏时机 | 服务端取数返回前已脱敏，响应与 DevTool
 AC5 | 页头超时标记（server_time > next_follow_deadline） | 红色徽标「已超时 5 小时」 | DOM 文本 === 已超时 5 小时，role=status，header[data-overdue=true] | docs/screens/overdue-badge.png ; src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 未超时（deadline == server_time） | 不渲染徽标 | queryByTestId('overdue-badge') === null，data-overdue=false | src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 超时不足 1 小时（差 30 分钟） | 「已超时 1 小时内」 | 徽标文本 === 已超时 1 小时内 | src/__tests__/ac5-overdue.test.tsx PASS
-AC5 | 计时基准 | 只用服务端时间 serverTime，不读本机时钟 | 差值 = Date.parse(serverTime) - Date.parse(nextFollowDeadline)，floor(ms/3600000) | src/components/LeadHeader.tsx ; src/mocks/leadDetail.tsAC6 | 一次选择 10 张图片 | 只接收 9 张并提示 | 缩略图 9 张，提示「最多上传 9 张图片，已选 9 张」 | docs/screens/follow-drawer.png ; src/__tests__/ac6-follow-drawer.test.tsx PASS
+AC5 | 计时基准 | 只用服务端时间 serverTime，不读本机时钟 | 差值 = Date.parse(serverTime) - Date.parse(nextFollowDeadline)，floor(ms/3600000) | src/components/LeadHeader.tsx ; src/mocks/leadDetail.ts
+AC6 | 一次选择 10 张图片 | 只接收 9 张并提示 | 缩略图 9 张，提示「最多上传 9 张图片，已选 9 张」（10 张均为合法 PNG 文件头） | docs/screens/follow-drawer.png ; src/__tests__/ac6-follow-drawer.test.tsx PASS
 AC6 | 删除一张后 | 提示消失、仍可继续加 | 8 张时 image-overflow-hint 不存在，再加 1 张回到 9 张 | src/__tests__/ac6-follow-drawer.test.tsx PASS
 AC6 | 下次跟进时间早于 server_time | 控件置灰且提交被拦截 | 默认 2026-11-27 10:00；注入 2026-11-25 10:00 后点保存不回调，提示「下次跟进时间不能早于当前时间」 | docs/screens/follow-drawer.png ; src/__tests__/ac6-follow-drawer.test.tsx PASS
 SAFE | 跟进内容渲染方式 | 文本节点，不解析 HTML | 注入 <img src=x onerror=alert(1)> 后 item 内 querySelector('img') === null，文本原样 | src/__tests__/safety-render.test.tsx PASS
 SAFE | 全仓 HTML 注入 API | 0 处 | 源码中无直接注入 HTML 的写法，跟进内容只走文本节点 | src/components/Timeline.tsx ; 仓库根目录 grep
+AC7 | 上传文件类型校验（只看文件头） | 只放行 PNG/JPEG/WebP，SVG/GIF/HTML 一律拒绝 | 伪造 image/svg+xml 与伪装成 PNG 的 HTML 均被拒：提示「只支持 PNG/JPEG/WebP 图片（已拒绝 2 张…）」，缩略图 0 张 | src/utils/image-guard.ts ; src/__tests__/ac7-image-guard.test.tsx PASS
+AC7 | 合法 PNG 文件头 | 通过校验并生成缩略图 | 1 张缩略图、已选 1 / 9 张；同批 GIF 被拒（已拒绝 1 张：anim.gif） | src/__tests__/ac7-image-guard.test.tsx PASS
+AC7 | 预览地址生命周期 | 删除与卸载时释放对象 URL | removeImage 与 useEffect 清理均调用 revokeObjectURL | src/components/FollowDrawer.tsx
+AC7 | 离线可复现（mock 随仓库提交） | mock 数据文件缺失即测试失败 | 4 个 mock 模块（leads/stages/follows/leadDetail）均被 ac1–ac7 直接或间接 import，缺失则 vitest 收集阶段报错 | src/mocks/ ; docs/test-log.txt
