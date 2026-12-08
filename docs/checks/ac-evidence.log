@@ -1,0 +1,19 @@
+# AC 证据日志（机器可读）
+# 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
+# 生成：vitest 组件测试（docs/test-log.txt 为 --reporter=verbose 原始输出）+ Playwright 真实渲染截图（viewport 1280x900）
+
+AC1 | 跟进内容 < 10 字时抽屉内提示文案 | 包含「不计入有效跟进」 | 命中：抽屉红框提示「当前 4 字：不计入有效跟进，不会重置回收计时」 | docs/screens/follow-drawer.png ; docs/test-log.txt
+AC1 | 边界 9 字 | 仍显示提示 | ineffective-hint 存在 | src/__tests__/ac1-follow-hint.test.tsx PASS
+AC1 | 边界 10 字 | 提示消失 | queryByTestId('ineffective-hint') === null | src/__tests__/ac1-follow-hint.test.tsx PASS
+AC1 | 短内容是否阻止提交 | 不阻止，保存按钮可用 | submit 未 disabled，onSubmit 正常回调 | src/__tests__/ac1-follow-hint.test.tsx PASS
+AC2 | 下界 = server_time - 48h | 2026-11-24 10:00 | followMinTime() = 2026-11-24 10:00 | src/utils/leadTime.ts ; docs/test-log.txt
+AC2 | 48h 边界：49 小时前 | 不可选 | isDateTimeDisabled === true | src/__tests__/ac2-time-limit.test.tsx PASS
+AC2 | 48h 边界：48 小时整 | 可选（严格早于才禁） | isDateTimeDisabled === false | src/__tests__/ac2-time-limit.test.tsx PASS
+AC2 | 下界当天 09:59 / 10:00 | 前者禁 / 后者可选 | true / false | src/__tests__/ac2-time-limit.test.tsx PASS
+AC2 | 抽屉发生时间默认值 | 服务器当前时间 2026-11-26 10:00 | input.value === 2026-11-26 10:00 | docs/screens/follow-drawer.png
+AC3 | 点击未到达的第 4 阶段 | 调用 stage-check 并弹出 Popover | mock GET /api/sales/leads/{id}/stage-check?target_seq=4 → 浮层 role=dialog 出现 | docs/screens/stage-check.png
+AC3 | Popover 内容 | 列出缺失前置条件 | 两条：「合同已签署」「首付款已到账」 | docs/screens/stage-check.png
+AC3 | 点击已完成阶段 | 不弹缺失条件 | stage-popover-2 不存在 | src/__tests__/ac3-stage-check.test.tsx PASS
+AC4 | 公海手机号展示 | 仅后 4 位 ****5678 | pub-phone 文本 === ****5678 | docs/screens/public-pool.png
+AC4 | 页面是否泄漏完整号码 | 不含 13700005678 | document.body.textContent 不含完整号码 | src/__tests__/ac4-public-pool.test.tsx PASS
+AC4 | 公海按钮 | 有且只有「领取」 | 单个「领取」按钮，无 Tab / 时间线 | docs/screens/public-pool.png
