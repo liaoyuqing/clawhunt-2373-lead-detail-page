@@ -8,9 +8,28 @@ Vitest + Testing Library 组件测试，Playwright 真实渲染截图。数据�
 ```bash
 npm install        # 或使用依赖共享池链接后的 node_modules
 npm run dev        # 本地预览，默认端口 5191
-npm test           # vitest run，17 个用例
-npm run build      # tsc --noEmit && vite build
 ```
+
+## 标准复现（五步，全程离线、不需要浏览器）
+
+```bash
+npm install            # 安装依赖
+npm test               # vitest run：5 个文件 21 个用例
+npx tsc --noEmit       # 类型检查，无输出即通过
+npm run build          # tsc --noEmit && vite build
+npm run verify:shots   # 证据完整性：字节数 + SHA-256，打印 14/14 evidence files verified
+```
+
+第 5 步只读文件、只算哈希，不联网、不启浏览器、不依赖任何第三方包，用来确认
+`docs/screens/` 与 `evidence/` 下的 7 张截图与提交时逐字节一致。任一条不符会打印
+`MISSING` / `BYTES` / `SHA256` 差异并以 1 退出。
+
+## 证据完整性
+
+- `docs/screens/*.png`（7 张）与 `evidence/*.png`（7 张）是**随仓库提交的证据产物**，不是构建时生成物。
+- 清单 `docs/checks/shots-manifest.json` 由脚本现场计算 14 条记录的 `{file, bytes, sha256}` 写入，未手写。
+- 校验命令：`npm run verify:shots`（实现见 `scripts/verify-shots.mjs`，仅用 node:fs / node:crypto / node:path）。
+- 重出截图：`scripts/shoot.mjs` 用 Playwright 加载 `dist/` 真实渲染（默认写 `docs/screens` 与 `evidence`，可用 `--out` 指定目录、`--dist` 指定产物目录）。该脚本**需要 playwright-core + 本机 Chromium，不在 package.json 的 dependencies / devDependencies 里，不属于标准复现链，不参与任何 AC 判定**。
 
 演示入口用查询参数切换状态：
 
@@ -36,7 +55,10 @@ src/utils/text.ts                        字数统计与 10 字有效跟进判�
 src/utils/leadTime.ts                    发生时间 48 小时下界（server_time 口径）
 src/mocks/leadDetail.ts                  3 条线索 / 6 阶段 / 14 条跟进（含 8 张图、2 条作废）
 src/__tests__/                           AC1-AC4 组件测试
+scripts/verify-shots.mjs                 证据完整性校验（离线，字节数 + SHA-256）
+scripts/shoot.mjs                        截图重出脚本（可选，需 Playwright + Chromium）
 docs/checks/ac-evidence.log              AC 机器可读证据日志
+docs/checks/shots-manifest.json          14 条证据文件的字节数与 SHA-256 清单
 docs/test-log.txt                        vitest 原始输出
 docs/screens/                            7 张真实渲染截图
 evidence/                                同 7 张截图（交付证据目录）

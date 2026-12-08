@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 5191 --strictPort",
     "test": "vitest run",
+    "verify:shots": "node scripts/verify-shots.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {

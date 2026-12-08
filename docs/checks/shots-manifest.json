@@ -1,0 +1,72 @@
+[
+  {
+    "file": "docs/screens/follow-drawer.png",
+    "bytes": 524132,
+    "sha256": "a588123629a7e796678c5bdaf2e9ee21c5af420a5eca3e734947766ccbfdc499"
+  },
+  {
+    "file": "docs/screens/public-pool.png",
+    "bytes": 84922,
+    "sha256": "16a629771bb402a1cc829856b289b2581f6edff729248b784672cf009f15aef9"
+  },
+  {
+    "file": "docs/screens/stage-check.png",
+    "bytes": 478954,
+    "sha256": "6d6f006a8923617397d8b8818d0df0a6483a02fe0fbd05c63dad8b7e5d8da720"
+  },
+  {
+    "file": "docs/screens/tab-owner-log.png",
+    "bytes": 148094,
+    "sha256": "856903004eb18bde7b83631d321548dccbf7642bd68bb342abc700d9059ee02d"
+  },
+  {
+    "file": "docs/screens/tab-quotes.png",
+    "bytes": 158325,
+    "sha256": "c22d45e38af83e8e4e4bbd58b562fd680d7d794d7d9a9ffc6b5c76ecc37a4866"
+  },
+  {
+    "file": "docs/screens/tab-timeline.png",
+    "bytes": 456611,
+    "sha256": "85002b45176349f18d7bf3e516db6897f2a6028b0aa5640060bd1b5b4e435b03"
+  },
+  {
+    "file": "docs/screens/tab-visits.png",
+    "bytes": 164256,
+    "sha256": "fa7406201623c9a8f720fa4eca955d993931676660cc9e78816d58ae82089969"
+  },
+  {
+    "file": "evidence/follow-drawer.png",
+    "bytes": 524132,
+    "sha256": "a588123629a7e796678c5bdaf2e9ee21c5af420a5eca3e734947766ccbfdc499"
+  },
+  {
+    "file": "evidence/public-pool.png",
+    "bytes": 84922,
+    "sha256": "16a629771bb402a1cc829856b289b2581f6edff729248b784672cf009f15aef9"
+  },
+  {
+    "file": "evidence/stage-check.png",
+    "bytes": 478954,
+    "sha256": "6d6f006a8923617397d8b8818d0df0a6483a02fe0fbd05c63dad8b7e5d8da720"
+  },
+  {
+    "file": "evidence/tab-owner-log.png",
+    "bytes": 148094,
+    "sha256": "856903004eb18bde7b83631d321548dccbf7642bd68bb342abc700d9059ee02d"
+  },
+  {
+    "file": "evidence/tab-quotes.png",
+    "bytes": 158325,
+    "sha256": "c22d45e38af83e8e4e4bbd58b562fd680d7d794d7d9a9ffc6b5c76ecc37a4866"
+  },
+  {
+    "file": "evidence/tab-timeline.png",
+    "bytes": 456611,
+    "sha256": "85002b45176349f18d7bf3e516db6897f2a6028b0aa5640060bd1b5b4e435b03"
+  },
+  {
+    "file": "evidence/tab-visits.png",
+    "bytes": 164256,
+    "sha256": "fa7406201623c9a8f720fa4eca955d993931676660cc9e78816d58ae82089969"
+  }
+]
