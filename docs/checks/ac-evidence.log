@@ -22,5 +22,8 @@ AC4 | 号码脱敏时机 | 服务端取数返回前已脱敏，响应与 DevTool
 AC5 | 页头超时标记（server_time > next_follow_deadline） | 红色徽标「已超时 5 小时」 | DOM 文本 === 已超时 5 小时，role=status，header[data-overdue=true] | docs/screens/overdue-badge.png ; src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 未超时（deadline == server_time） | 不渲染徽标 | queryByTestId('overdue-badge') === null，data-overdue=false | src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 超时不足 1 小时（差 30 分钟） | 「已超时 1 小时内」 | 徽标文本 === 已超时 1 小时内 | src/__tests__/ac5-overdue.test.tsx PASS
-AC5 | 计时基准 | 只用服务端时间 serverTime，不读本机时钟 | 差值 = Date.parse(serverTime) - Date.parse(nextFollowDeadline)，floor(ms/3600000) | src/components/LeadHeader.tsx ; src/mocks/leadDetail.tsSAFE | 跟进内容渲染方式 | 文本节点，不解析 HTML | 注入 <img src=x onerror=alert(1)> 后 item 内 querySelector('img') === null，文本原样 | src/__tests__/safety-render.test.tsx PASS
+AC5 | 计时基准 | 只用服务端时间 serverTime，不读本机时钟 | 差值 = Date.parse(serverTime) - Date.parse(nextFollowDeadline)，floor(ms/3600000) | src/components/LeadHeader.tsx ; src/mocks/leadDetail.tsAC6 | 一次选择 10 张图片 | 只接收 9 张并提示 | 缩略图 9 张，提示「最多上传 9 张图片，已选 9 张」 | docs/screens/follow-drawer.png ; src/__tests__/ac6-follow-drawer.test.tsx PASS
+AC6 | 删除一张后 | 提示消失、仍可继续加 | 8 张时 image-overflow-hint 不存在，再加 1 张回到 9 张 | src/__tests__/ac6-follow-drawer.test.tsx PASS
+AC6 | 下次跟进时间早于 server_time | 控件置灰且提交被拦截 | 默认 2026-11-27 10:00；注入 2026-11-25 10:00 后点保存不回调，提示「下次跟进时间不能早于当前时间」 | docs/screens/follow-drawer.png ; src/__tests__/ac6-follow-drawer.test.tsx PASS
+SAFE | 跟进内容渲染方式 | 文本节点，不解析 HTML | 注入 <img src=x onerror=alert(1)> 后 item 内 querySelector('img') === null，文本原样 | src/__tests__/safety-render.test.tsx PASS
 SAFE | 全仓 HTML 注入 API | 0 处 | 源码中无直接注入 HTML 的写法，跟进内容只走文本节点 | src/components/Timeline.tsx ; 仓库根目录 grep

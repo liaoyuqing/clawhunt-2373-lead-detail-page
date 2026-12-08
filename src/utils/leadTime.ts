@@ -76,3 +76,35 @@ export function isDateTimeDisabled(
   if (d.isSame(min, 'day')) return d.isBefore(min);
   return false;
 }
+/** 下次跟进时间：默认 = server_time + 24 小时（可与 server_time 相同或更晚）。 */
+export function nextFollowDefault(serverTime: string | number | Date): string {
+  return dayjs(serverTime).add(24, 'hour').format('YYYY-MM-DD HH:mm');
+}
+
+/** 下次跟进时间不得早于 server_time（严格早于才拦，相等允许）。 */
+export function isNextFollowTooEarly(
+  date: string | number | Date,
+  serverTime: string | number | Date,
+): boolean {
+  return dayjs(date).isBefore(dayjs(serverTime));
+}
+
+/** 下次跟进时间：早于 server_time 所在整天的日期整日禁用。 */
+export function nextDateDisabled(date: Date | string | number, serverTime: string | number | Date): boolean {
+  return dayjs(date).startOf('day').isBefore(dayjs(serverTime).startOf('day'));
+}
+
+/** 下次跟进时间：server_time 当天按时分秒禁用更早的时/分。 */
+export function nextDisabledTimeFor(date: Date, serverTime: string | number | Date): {
+  hour?: number[];
+  minute?: number[];
+} {
+  const min = dayjs(serverTime);
+  const d = dayjs(date);
+  if (!d.isSame(min, 'day')) return {};
+  const hours: number[] = [];
+  const minutes: number[] = [];
+  for (let h = 0; h < 24; h += 1) if (h < min.hour()) hours.push(h);
+  for (let m = 0; m < 60; m += 1) if (m < min.minute()) minutes.push(m);
+  return { hour: hours, minute: minutes };
+}

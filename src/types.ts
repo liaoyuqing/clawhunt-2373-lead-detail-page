@@ -106,6 +106,7 @@ export interface FollowDraft {
   occurredAt: string;
   content: string;
   resultTag?: string;
-  nextAt?: string;
+  /** 下次跟进时间（默认 server_time + 24h，不得早于 server_time） */
+  nextFollowTime?: string;
   images: FollowImage[];
 }

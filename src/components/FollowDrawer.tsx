@@ -2,7 +2,15 @@ import React, { useMemo, useState } from 'react';
 import { Drawer, Select, Textarea, DatePicker, Upload, Button, Tag } from 'tdesign-react';
 import type { FollowDraft, FollowImage, FollowType, ClientLeadDetail } from '../types';
 import { countChars, isEffectiveFollowUp } from '../utils/text';
-import { isDateDisabled, disabledTimeFor, isDateTimeDisabled } from '../utils/leadTime';
+import {
+  isDateDisabled,
+  disabledTimeFor,
+  isDateTimeDisabled,
+  nextFollowDefault,
+  isNextFollowTooEarly,
+  nextDateDisabled,
+  nextDisabledTimeFor,
+} from '../utils/leadTime';
 
 const TYPE_OPTIONS = [
   { label: '电话', value: 'phone' },
@@ -21,6 +29,9 @@ const RESULT_OPTIONS = [
   { label: '暂无意向', value: '暂无意向' },
 ];
 
+/** 图片上限：需求规定最多 9 张。 */
+const MAX_IMAGES = 9;
+
 interface Props {
   lead: ClientLeadDetail;
   visible: boolean;
@@ -30,22 +41,41 @@ interface Props {
   // —— 下列为可选注入，仅用于组件测试 / 截图的可控渲染 ——
   initialContent?: string;
   initialOccurredAt?: string;
+  initialNextAt?: string;
   onOccurredReject?: () => void;
   initialImages?: FollowImage[];
 }
 
-function toImageList(fileList: any[]): FollowImage[] {
-  return (fileList || []).slice(0, 9).map((f, i) => ({
-    id: 'up-' + i + '-' + (f.name || i),
-    name: f.name || `图片${i + 1}`,
-    thumb: f.url || '',
-  }));
+interface IncomingImage {
+  name: string;
+  thumb: string;
+}
+
+/** 合并「已选 + 本次选择」，按文件名去重，最多保留 9 张；返回是否发生超限。 */
+export function mergeImages(
+  current: FollowImage[],
+  incoming: IncomingImage[],
+): { images: FollowImage[]; overflow: boolean } {
+  const byName = new Map<string, IncomingImage>();
+  [...current.map(i => ({ name: i.name, thumb: i.thumb })), ...incoming].forEach(item => {
+    if (!byName.has(item.name)) byName.set(item.name, item);
+  });
+  const merged = Array.from(byName.values());
+  const overflow = merged.length > MAX_IMAGES;
+  return {
+    images: merged.slice(0, MAX_IMAGES).map(item => ({
+      id: 'up-' + item.name,
+      name: item.name,
+      thumb: item.thumb,
+    })),
+    overflow,
+  };
 }
 
 /**
- * 写跟进抽屉：类型、发生时间（下界 = server_time 前 48 小时，严格早于才禁）、
+ * 写跟进抽屉：跟进方式、发生时间（下界 = server_time 前 48 小时，严格早于才禁）、
  * 内容（实时字数，少于 10 字提示「不计入有效跟进，不会重置回收计时」但**不阻止提交**）、
- * 结果标签、下次跟进时间、上传图片（最多 9 张）。
+ * 结果标签、下次跟进时间（默认 server_time + 24h、不得更早）、图片（最多 9 张、可删）。
  */
 export function FollowDrawer({
   lead,
@@ -54,6 +84,7 @@ export function FollowDrawer({
   onSubmit,
   initialContent,
   initialOccurredAt,
+  initialNextAt,
   onOccurredReject,
   initialImages,
 }: Props) {
@@ -61,8 +92,10 @@ export function FollowDrawer({
   const [occurredAt, setOccurredAt] = useState<string>(initialOccurredAt ?? lead.serverTime);
   const [content, setContent] = useState(initialContent ?? '');
   const [resultTag, setResultTag] = useState<string | undefined>();
-  const [nextAt, setNextAt] = useState<string | undefined>();
+  const [nextAt, setNextAt] = useState<string>(initialNextAt ?? nextFollowDefault(lead.serverTime));
   const [images, setImages] = useState<FollowImage[]>(initialImages ?? []);
+  const [imageOverflow, setImageOverflow] = useState(false);
+  const [nextReject, setNextReject] = useState<string | null>(null);
 
   const chars = countChars(content);
   const effective = isEffectiveFollowUp(content);
@@ -73,6 +106,14 @@ export function FollowDrawer({
   );
   const disableTime = useMemo(
     () => (date: Date) => disabledTimeFor(date, lead.serverTime),
+    [lead.serverTime],
+  );
+  const nextDisableDate = useMemo(
+    () => (date: any) => nextDateDisabled(date, lead.serverTime),
+    [lead.serverTime],
+  );
+  const nextDisableTime = useMemo(
+    () => (date: Date) => nextDisabledTimeFor(date, lead.serverTime),
     [lead.serverTime],
   );
 
@@ -86,16 +127,49 @@ export function FollowDrawer({
     setOccurredAt(next);
   };
 
+  const handleNextChange = (v: any, ctx: any) => {
+    const next = (ctx?.dayjsValue?.format('YYYY-MM-DD HH:mm')) ?? String(v);
+    if (isNextFollowTooEarly(next, lead.serverTime)) {
+      setNextReject('下次跟进时间不能早于当前时间（' + lead.serverTime + '）');
+      return;
+    }
+    setNextReject(null);
+    setNextAt(next);
+  };
+
+  const handleSelect = (files: any[]) => {
+    const incoming: IncomingImage[] = (files || []).map((f: any, i: number) => ({
+      name: f.name || `图片${i + 1}`,
+      thumb: f.url || '',
+    }));
+    const next = mergeImages(images, incoming);
+    setImages(next.images);
+    setImageOverflow(next.overflow);
+  };
+
+  const removeImage = (id: string) => {
+    const left = images.filter(img => img.id !== id);
+    setImages(left);
+    if (left.length <= MAX_IMAGES) setImageOverflow(false);
+  };
+
   const handleSubmit = () => {
+    // 下次跟进时间再兜底一次：早于 server_time 直接拦截，不进入提交回调
+    if (isNextFollowTooEarly(nextAt, lead.serverTime)) {
+      setNextReject('下次跟进时间不能早于当前时间（' + lead.serverTime + '）');
+      return;
+    }
     // 关键口径：短内容也允许提交，只是不计入有效跟进、不重置回收计时
     onSubmit(
-      { type, occurredAt, content, resultTag, nextAt, images },
+      { type, occurredAt, content, resultTag, nextFollowTime: nextAt, images },
       effective,
     );
     setContent('');
     setImages([]);
+    setImageOverflow(false);
     setResultTag(undefined);
-    setNextAt(undefined);
+    setNextAt(nextFollowDefault(lead.serverTime));
+    setNextReject(null);
   };
 
   return (
@@ -113,7 +187,7 @@ export function FollowDrawer({
     >
       <div className="follow-form" data-testid="follow-drawer">
         <div className="ff-item">
-          <label className="ff-label">跟进类型</label>
+          <label className="ff-label">跟进方式</label>
           <Select value={type} options={TYPE_OPTIONS} onChange={v => setType(v as FollowType)} />
         </div>
 
@@ -173,36 +247,58 @@ export function FollowDrawer({
           </div>
         </div>
 
-        <div className="ff-item">
+        <div className="ff-item" data-testid="next-follow-picker">
           <label className="ff-label">下次跟进时间</label>
           <DatePicker
             value={nextAt}
             enableTimePicker
             format="YYYY-MM-DD HH:mm"
             valueType="YYYY-MM-DD HH:mm"
-            disableDate={(date: any) => new Date(date).getTime() < new Date(lead.serverTime).getTime()}
-            onChange={(v, ctx) => setNextAt(String(ctx?.dayjsValue?.format('YYYY-MM-DD HH:mm') ?? v))}
+            disableDate={nextDisableDate}
+            disableTime={nextDisableTime}
+            onChange={handleNextChange}
             inputProps={{ 'aria-label': '下次跟进时间输入' } as any}
             style={{ width: '100%' }}
           />
+          <div className="ff-help">默认 24 小时后；早于当前时间会置灰并在提交时拦截</div>
+          {nextReject && (
+            <div className="ff-hint" data-testid="next-reject-hint" role="status">{nextReject}</div>
+          )}
         </div>
 
-        <div className="ff-item">
-          <label className="ff-label">上传图片（最多 9 张）</label>
+        <div className="ff-item" data-testid="follow-upload">
+          <label className="ff-label">图片上传（最多 9 张）</label>
           <Upload
-            theme="custom"
             multiple
-            max={9}
+            max={MAX_IMAGES}
             accept="image/*"
-            onChange={(files: any[]) => setImages(toImageList(files))}
+            autoUpload={false}
+            requestMethod={() => Promise.resolve({ status: 'success' as const, response: {} })}
+            onSelectChange={handleSelect}
           >
             <Button variant="outline">点击上传图片</Button>
           </Upload>
-          <div className="ff-help">已选 {images.length} / 9 张</div>
+          <div className="ff-help">已选 {images.length} / {MAX_IMAGES} 张</div>
+          {imageOverflow && (
+            <div className="ff-hint" data-testid="image-overflow-hint" role="status">
+              最多上传 {MAX_IMAGES} 张图片，已选 {images.length} 张
+            </div>
+          )}
           {images.length > 0 && (
-            <div className="tl-thumbs">
+            <div className="ff-thumbs">
               {images.map(img => (
-                <img key={img.id} className="tl-thumb" src={img.thumb} alt={img.name} title={img.name} />
+                <div className="ff-thumb-item" key={img.id}>
+                  <img className="tl-thumb" data-testid="ff-thumb" src={img.thumb} alt={img.name} title={img.name} />
+                  <button
+                    type="button"
+                    className="ff-thumb-rm"
+                    aria-label={`删除 ${img.name}`}
+                    data-testid={`rm-image-${img.id}`}
+                    onClick={() => removeImage(img.id)}
+                  >
+                    删除
+                  </button>
+                </div>
               ))}
             </div>
           )}

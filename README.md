@@ -14,7 +14,7 @@ npm run dev        # 本地预览，默认端口 5191
 
 ```bash
 npm install            # 安装依赖
-npm test               # vitest run：7 个文件 26 个用例
+npm test               # vitest run：8 个文件 29 个用例
 npx tsc --noEmit       # 类型检查，无输出即通过
 npm run build          # tsc --noEmit && vite build
 npm run verify:shots   # 证据完整性：字节数 + SHA-256，打印 16/16 evidence files verified
@@ -55,7 +55,7 @@ src/utils/mask.ts                        手机号脱敏（服务端取数边界
 src/utils/text.ts                        字数统计与 10 字有效跟进判定
 src/utils/leadTime.ts                    发生时间 48 小时下界（server_time 口径）
 src/mocks/leadDetail.ts                  3 条线索 / 6 阶段 / 14 条跟进（含 8 张图、2 条作废）
-src/__tests__/                           AC1-AC5 组件测试 + 脱敏严格校验 + 安全回归
+src/__tests__/                           AC1-AC6 组件测试 + 脱敏严格校验 + 安全回归
 scripts/verify-shots.mjs                 证据完整性校验（离线，字节数 + SHA-256）
 scripts/capture-shots.mjs                        截图重出脚本（可选，需 Playwright + Chromium）
 docs/checks/ac-evidence.log              AC 机器可读证据日志
@@ -72,6 +72,8 @@ evidence/                                同 8 张截图（交付证据目录）
 - 未到达阶段点击调用 `GET /api/sales/leads/{id}/stage-check?target_seq=N`，返回缺失前置条件并在浮层列出。
 - 页头超时标记：`serverTime > nextFollowDeadline` 时渲染红色徽标「已超时 N 小时」（`floor` 取整小时，不足 1 小时为「已超时 1 小时内」），时间口径只用 `lead.serverTime`，不读本机时钟。
 - 公海线索的号码在服务端取数函数 `fetchLeadDetail` 里脱敏后才返回，类型 `ClientLeadDetail` 无 `phoneRaw` 字段，网络响应与 React DevTools 里只有 `****5678`，页面上只有「领取」。
+- 下次跟进时间默认 `server_time + 24h`，不得早于 `server_time`（相等允许）：选择器整日/时分秒置灰，`onChange` 与提交时各兜底一次。
+- 图片最多 9 张：选中超过 9 张只保留前 9 张并提示「最多上传 9 张图片，已选 9 张」，已选列表逐张可删。
 - 跟进内容以文本节点渲染（`white-space: pre-wrap` 保留换行），全仓不存在直接注入 HTML 的写法；注入 HTML 只会原样显示为文字。
 
 ## 截图
