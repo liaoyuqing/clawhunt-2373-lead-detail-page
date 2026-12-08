@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Drawer, Select, Textarea, DatePicker, Upload, Button, Tag } from 'tdesign-react';
-import type { FollowDraft, FollowImage, FollowType, LeadDetail } from '../types';
+import type { FollowDraft, FollowImage, FollowType, ClientLeadDetail } from '../types';
 import { countChars, isEffectiveFollowUp } from '../utils/text';
 import { isDateDisabled, disabledTimeFor, isDateTimeDisabled } from '../utils/leadTime';
 
@@ -22,7 +22,7 @@ const RESULT_OPTIONS = [
 ];
 
 interface Props {
-  lead: LeadDetail;
+  lead: ClientLeadDetail;
   visible: boolean;
   onClose: () => void;
   onSubmit: (draft: FollowDraft, effective: boolean) => void;

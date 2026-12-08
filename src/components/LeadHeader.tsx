@@ -1,17 +1,17 @@
 import React from 'react';
 import { Tag } from 'tdesign-react';
-import type { LeadDetail } from '../types';
+import type { ClientLeadDetail } from '../types';
 import { recycleText, stayText, fmtTime } from '../utils/leadTime';
 
 interface Props {
-  lead: LeadDetail;
+  lead: ClientLeadDetail;
   currentStageLabel: string;
 }
 
 const HOUR_MS = 3600000;
 
 /** 服务器时间与下次跟进时限的差值（毫秒），未超时为 0 或负数。 */
-export function overdueDiffMs(lead: LeadDetail): number {
+export function overdueDiffMs(lead: ClientLeadDetail): number {
   const server = new Date(lead.serverTime).getTime();
   const deadline = new Date(lead.nextFollowDeadline).getTime();
   if (!Number.isFinite(server) || !Number.isFinite(deadline)) return 0;
@@ -19,7 +19,7 @@ export function overdueDiffMs(lead: LeadDetail): number {
 }
 
 /** 超时文案：整小时取整；不足 1 小时给「1 小时内」；未超时返回 null。 */
-export function overdueText(lead: LeadDetail): string | null {
+export function overdueText(lead: ClientLeadDetail): string | null {
   const diff = overdueDiffMs(lead);
   if (diff <= 0) return null;
   const hours = Math.floor(diff / HOUR_MS);

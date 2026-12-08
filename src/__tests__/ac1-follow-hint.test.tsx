@@ -3,9 +3,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { FollowDrawer } from '../components/FollowDrawer';
-import { LEADS, DEFAULT_LEAD_ID } from '../mocks/leadDetail';
+import { fetchLeadDetail, DEFAULT_LEAD_ID } from '../mocks/leadDetail';
 
-const lead = LEADS.find(l => l.id === DEFAULT_LEAD_ID)!;
+const lead = fetchLeadDetail(DEFAULT_LEAD_ID)!;
 
 function setup(onSubmit = vi.fn()) {
   const utils = render(

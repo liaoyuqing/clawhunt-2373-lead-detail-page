@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import dayjs from 'dayjs';
 import { isDateDisabled, disabledTimeFor, followMinTime, isDateTimeDisabled } from '../utils/leadTime';
 import { FollowDrawer } from '../components/FollowDrawer';
-import { LEADS, DEFAULT_LEAD_ID, MOCK_SERVER_TIME } from '../mocks/leadDetail';
+import { fetchLeadDetail, DEFAULT_LEAD_ID, MOCK_SERVER_TIME } from '../mocks/leadDetail';
 
 const server = MOCK_SERVER_TIME;
 
@@ -50,7 +50,7 @@ describe('AC2 发生时间选择器无法选择 48 小时之前的时间', () =>
   });
 
   it('抽屉内发生时间选择器默认值为服务器当前时间，并带 48 小时说明', () => {
-    const lead = LEADS.find(l => l.id === DEFAULT_LEAD_ID)!;
+    const lead = fetchLeadDetail(DEFAULT_LEAD_ID)!;
     render(<FollowDrawer lead={lead} visible onClose={() => {}} onSubmit={() => {}} />);
     expect(screen.getByText(/最早只能补录 48 小时前的时间/)).toBeInTheDocument();
     const input = occurredInput();
@@ -58,7 +58,7 @@ describe('AC2 发生时间选择器无法选择 48 小时之前的时间', () =>
   });
 
   it('抽屉初始发生时间为服务器当前时间且未触发下界拒绝', () => {
-    const lead = LEADS.find(l => l.id === DEFAULT_LEAD_ID)!;
+    const lead = fetchLeadDetail(DEFAULT_LEAD_ID)!;
     render(<FollowDrawer lead={lead} visible onClose={() => {}} onSubmit={() => {}} />);
     const input = occurredInput();
     expect(input.value).toBe('2026-11-26 10:00');

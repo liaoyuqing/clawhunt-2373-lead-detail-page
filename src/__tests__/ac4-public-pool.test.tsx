@@ -2,10 +2,10 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import LeadDetailPage from '../pages/sales/leads/detail/index';
-import { LEADS } from '../mocks/leadDetail';
+import { fetchLeadDetail } from '../mocks/leadDetail';
 import { maskPhone } from '../utils/mask';
 
-const pubLead = LEADS.find(l => l.status === 'public_pool')!;
+const pubLead = fetchLeadDetail('L-2026-0112')!;
 
 describe('AC4 公海线索详情页手机号只显示后 4 位且有「领取」按钮', () => {
   it('maskPhone 保留后 4 位', () => {

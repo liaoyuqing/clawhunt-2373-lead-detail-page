@@ -2,13 +2,13 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { LeadHeader, overdueText } from '../components/LeadHeader';
-import { LEADS, MOCK_SERVER_TIME } from '../mocks/leadDetail';
-import type { LeadDetail } from '../types';
+import { fetchLeadDetail, MOCK_SERVER_TIME } from '../mocks/leadDetail';
+import type { ClientLeadDetail } from '../types';
 
-const base = LEADS.find(l => l.id === 'L-2026-0087')!;
+const base = fetchLeadDetail('L-2026-0087')!;
 
 /** 以服务端时间为基准造一条线索，deadlineOffsetMs 为负表示已超时。 */
-function makeLead(deadlineOffsetMs: number): LeadDetail {
+function makeLead(deadlineOffsetMs: number): ClientLeadDetail {
   const server = new Date(MOCK_SERVER_TIME).getTime();
   const deadline = new Date(server + deadlineOffsetMs).toISOString();
   return { ...base, serverTime: MOCK_SERVER_TIME, nextFollowDeadline: deadline };
@@ -26,7 +26,7 @@ describe('AC5 页头超时标记（按服务器时间计算）', () => {
     expect(screen.getByTestId('lead-header')).toHaveAttribute('data-overdue', 'true');
     expect(overdueText(lead)).toBe('已超时 5 小时');
     // mock 里的 L-2026-0099 即 5 小时超时，截图 overdue-badge.png 同源
-    expect(overdueText(LEADS.find(l => l.id === 'L-2026-0099')!)).toBe('已超时 5 小时');
+    expect(overdueText(fetchLeadDetail('L-2026-0099')!)).toBe('已超时 5 小时');
   });
 
   it('未超时（时限等于服务器时间）：不渲染徽标', () => {

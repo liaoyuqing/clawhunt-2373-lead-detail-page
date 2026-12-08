@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Tabs, Button, MessagePlugin } from 'tdesign-react';
 
 const TabPanel = Tabs.TabPanel;
-import type { FollowDraft, LeadDetail } from '../../../../types';
+import type { FollowDraft, ClientLeadDetail } from '../../../../types';
 import { isPublicPool } from '../../../../utils/mask';
 import { LeadHeader } from '../../../../components/LeadHeader';
 import { StageBar, type StagePopoverState } from '../../../../components/StageBar';
@@ -15,7 +15,7 @@ import { PublicPoolView } from '../../../../components/PublicPoolView';
 import { mockStageCheck } from '../../../../mocks/leadDetail';
 
 interface LeadDetailPageProps {
-  lead: LeadDetail;
+  lead: ClientLeadDetail;
   /** 初次渲染的默认 Tab（截图与测试可注入） */
   initialTab?: string;
   /** 初次渲染即打开写跟进抽屉（截图用） */
@@ -24,7 +24,7 @@ interface LeadDetailPageProps {
   initialStageCheck?: number;
 }
 
-function stageLabel(lead: LeadDetail): string {
+function stageLabel(lead: ClientLeadDetail): string {
   const s = lead.stages.find(st => st.seq === lead.currentStageSeq);
   return s ? s.label : '—';
 }
@@ -35,7 +35,7 @@ export default function LeadDetailPage({
   initialDrawerOpen = false,
   initialStageCheck,
 }: LeadDetailPageProps) {
-  const [lead, setLead] = useState<LeadDetail>(initialLead);
+  const [lead, setLead] = useState<ClientLeadDetail>(initialLead);
   const [tab, setTab] = useState(initialTab);
   const [drawerOpen, setDrawerOpen] = useState(initialDrawerOpen);
   const [popover, setPopover] = useState<StagePopoverState | null>(null);

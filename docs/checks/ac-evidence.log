@@ -18,7 +18,9 @@ AC4 | 公海手机号展示 | 仅后 4 位 ****5678 | pub-phone 文本 === ****5
 AC4 | 页面是否泄漏完整号码 | 不含 13700005678 | document.body.textContent 不含完整号码 | src/__tests__/ac4-public-pool.test.tsx PASS
 AC4 | 公海按钮 | 有且只有「领取」 | 单个「领取」按钮，无 Tab / 时间线 | docs/screens/public-pool.png
 AC4 | maskPhone 长度校验 | 15 位脏串输出 **** | **** | src/__tests__/mask-phone.test.ts
+AC4 | 号码脱敏时机 | 服务端取数返回前已脱敏，响应与 DevTools 无完整号码 | fetchLeadDetail 返回值无 phoneRaw 键，JSON 序列化后 /\d{11}/ 不命中 | src/mocks/leadDetail.ts ; src/__tests__/safety-render.test.tsx PASS
 AC5 | 页头超时标记（server_time > next_follow_deadline） | 红色徽标「已超时 5 小时」 | DOM 文本 === 已超时 5 小时，role=status，header[data-overdue=true] | docs/screens/overdue-badge.png ; src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 未超时（deadline == server_time） | 不渲染徽标 | queryByTestId('overdue-badge') === null，data-overdue=false | src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 超时不足 1 小时（差 30 分钟） | 「已超时 1 小时内」 | 徽标文本 === 已超时 1 小时内 | src/__tests__/ac5-overdue.test.tsx PASS
-AC5 | 计时基准 | 只用服务端时间 serverTime，不读本机时钟 | 差值 = Date.parse(serverTime) - Date.parse(nextFollowDeadline)，floor(ms/3600000) | src/components/LeadHeader.tsx ; src/mocks/leadDetail.ts
+AC5 | 计时基准 | 只用服务端时间 serverTime，不读本机时钟 | 差值 = Date.parse(serverTime) - Date.parse(nextFollowDeadline)，floor(ms/3600000) | src/components/LeadHeader.tsx ; src/mocks/leadDetail.tsSAFE | 跟进内容渲染方式 | 文本节点，不解析 HTML | 注入 <img src=x onerror=alert(1)> 后 item 内 querySelector('img') === null，文本原样 | src/__tests__/safety-render.test.tsx PASS
+SAFE | 全仓 innerHTML | 0 处 | grep dangerouslySetInnerHTML 命中 0 | 仓库根目录 grep

@@ -3,9 +3,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import LeadDetailPage from '../pages/sales/leads/detail/index';
-import { LEADS, DEFAULT_LEAD_ID } from '../mocks/leadDetail';
+import { fetchLeadDetail, DEFAULT_LEAD_ID } from '../mocks/leadDetail';
 
-const lead = LEADS.find(l => l.id === DEFAULT_LEAD_ID)!;
+const lead = fetchLeadDetail(DEFAULT_LEAD_ID)!;
 
 describe('AC3 点击未到达的阶段时 Popover 列出缺失的前置条件', () => {
   it('给定初始 stage-check(目标第 4 阶段) 时 Popover 列出两条缺失条件', async () => {

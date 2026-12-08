@@ -95,6 +95,12 @@ export interface LeadDetail {
   ownerLogs: OwnerLogRecord[];
 }
 
+/**
+ * 客户端可见的线索详情：号码已在服务端映射层脱敏，类型里根本没有 phoneRaw 字段。
+ * 页面与组件只用这个类型，原始号码只存在于服务端记录（LeadDetail）中。
+ */
+export type ClientLeadDetail = Omit<LeadDetail, 'phoneRaw'>;
+
 export interface FollowDraft {
   type: FollowType;
   occurredAt: string;

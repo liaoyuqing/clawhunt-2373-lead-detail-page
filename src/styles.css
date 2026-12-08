@@ -99,7 +99,7 @@ body {
 .tl-body { flex: 1; }
 .tl-head { display: flex; align-items: center; gap: 8px; }
 .tl-time { color: var(--sub); font-size: 13px; }
-.tl-content { margin-top: 4px; line-height: 1.6; }
+.tl-content { margin-top: 4px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
 .tl-thumbs { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .tl-thumb { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--line); }
 .tl-voided .tl-content, .tl-voided .tl-time { color: #b0b4bb; text-decoration: line-through; }

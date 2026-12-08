@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Button, Tag, MessagePlugin } from 'tdesign-react';
-import type { LeadDetail } from '../types';
+import type { ClientLeadDetail } from '../types';
 import { fmtTime } from '../utils/leadTime';
 
 interface Props {
-  lead: LeadDetail;
+  lead: ClientLeadDetail;
   /** 领取成功回调；接口冲突时传 409 语义 */
   onClaim: (id: string) => Promise<{ ok: boolean; conflict?: boolean }>;
 }
