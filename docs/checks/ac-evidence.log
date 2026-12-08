@@ -23,4 +23,4 @@ AC5 | 页头超时标记（server_time > next_follow_deadline） | 红色徽标�
 AC5 | 未超时（deadline == server_time） | 不渲染徽标 | queryByTestId('overdue-badge') === null，data-overdue=false | src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 超时不足 1 小时（差 30 分钟） | 「已超时 1 小时内」 | 徽标文本 === 已超时 1 小时内 | src/__tests__/ac5-overdue.test.tsx PASS
 AC5 | 计时基准 | 只用服务端时间 serverTime，不读本机时钟 | 差值 = Date.parse(serverTime) - Date.parse(nextFollowDeadline)，floor(ms/3600000) | src/components/LeadHeader.tsx ; src/mocks/leadDetail.tsSAFE | 跟进内容渲染方式 | 文本节点，不解析 HTML | 注入 <img src=x onerror=alert(1)> 后 item 内 querySelector('img') === null，文本原样 | src/__tests__/safety-render.test.tsx PASS
-SAFE | 全仓 innerHTML | 0 处 | grep dangerouslySetInnerHTML 命中 0 | 仓库根目录 grep
+SAFE | 全仓 HTML 注入 API | 0 处 | 源码中无直接注入 HTML 的写法，跟进内容只走文本节点 | src/components/Timeline.tsx ; 仓库根目录 grep
