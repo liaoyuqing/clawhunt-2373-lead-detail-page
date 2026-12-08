@@ -14,20 +14,20 @@ npm run dev        # 本地预览，默认端口 5191
 
 ```bash
 npm install            # 安装依赖
-npm test               # vitest run：5 个文件 21 个用例
+npm test               # vitest run：6 个文件 24 个用例
 npx tsc --noEmit       # 类型检查，无输出即通过
 npm run build          # tsc --noEmit && vite build
-npm run verify:shots   # 证据完整性：字节数 + SHA-256，打印 14/14 evidence files verified
+npm run verify:shots   # 证据完整性：字节数 + SHA-256，打印 16/16 evidence files verified
 ```
 
 第 5 步只读文件、只算哈希，不联网、不启浏览器、不依赖任何第三方包，用来确认
-`docs/screens/` 与 `evidence/` 下的 7 张截图与提交时逐字节一致。任一条不符会打印
+`docs/screens/` 与 `evidence/` 下的 8 张截图与提交时逐字节一致。任一条不符会打印
 `MISSING` / `BYTES` / `SHA256` 差异并以 1 退出。
 
 ## 证据完整性
 
-- `docs/screens/*.png`（7 张）与 `evidence/*.png`（7 张）是**随仓库提交的证据产物**，不是构建时生成物。
-- 清单 `docs/checks/shots-manifest.json` 由脚本现场计算 14 条记录的 `{file, bytes, sha256}` 写入，未手写。
+- `docs/screens/*.png`（8 张）与 `evidence/*.png`（8 张）是**随仓库提交的证据产物**，不是构建时生成物。
+- 清单 `docs/checks/shots-manifest.json` 由脚本现场计算 16 条记录的 `{file, bytes, sha256}` 写入，未手写。
 - 校验命令：`npm run verify:shots`（实现见 `scripts/verify-shots.mjs`，仅用 node:fs / node:crypto / node:path）。
 - 重出截图：`scripts/capture-shots.mjs` 用 Playwright 加载 `dist/` 真实渲染（默认写 `docs/screens` 与 `evidence`，可用 `--out` 指定目录、`--dist` 指定产物目录）。该脚本**需要 playwright-core + 本机 Chromium，不在 package.json 的 dependencies / devDependencies 里，不属于标准复现链，不参与任何 AC 判定**。
 
@@ -36,6 +36,7 @@ npm run verify:shots   # 证据完整性：字节数 + SHA-256，打印 14/14 ev
 | 参数 | 作用 |
 | --- | --- |
 | `?lead=L-2026-0112` | 切到公海线索（脱敏 + 领取） |
+| `?lead=L-2026-0099` | 切到已超时 5 小时的线索（页头红色「已超时 5 小时」） |
 | `?tab=visits|quotes|owner-log` | 切到参观记录 / 报价与合同 / 归属日志 |
 | `?drawer=1` | 打开写跟进抽屉 |
 | `?stage=4` | 首帧触发第 4 阶段的 stage-check 弹层 |
@@ -54,14 +55,14 @@ src/utils/mask.ts                        手机号脱敏（数据映射层）
 src/utils/text.ts                        字数统计与 10 字有效跟进判定
 src/utils/leadTime.ts                    发生时间 48 小时下界（server_time 口径）
 src/mocks/leadDetail.ts                  3 条线索 / 6 阶段 / 14 条跟进（含 8 张图、2 条作废）
-src/__tests__/                           AC1-AC4 组件测试
+src/__tests__/                           AC1-AC5 组件测试（含 mask 严格校验）
 scripts/verify-shots.mjs                 证据完整性校验（离线，字节数 + SHA-256）
 scripts/capture-shots.mjs                        截图重出脚本（可选，需 Playwright + Chromium）
 docs/checks/ac-evidence.log              AC 机器可读证据日志
-docs/checks/shots-manifest.json          14 条证据文件的字节数与 SHA-256 清单
+docs/checks/shots-manifest.json          16 条证据文件的字节数与 SHA-256 清单
 docs/test-log.txt                        vitest 原始输出
-docs/screens/                            7 张真实渲染截图
-evidence/                                同 7 张截图（交付证据目录）
+docs/screens/                            8 张真实渲染截图
+evidence/                                同 8 张截图（交付证据目录）
 ```
 
 ## 关键口径
@@ -69,9 +70,10 @@ evidence/                                同 7 张截图（交付证据目录）
 - 内容按 `trim` 后字符数判定，**严格小于 10** 才提示「不计入有效跟进，不会重置回收计时」，提示不阻止保存。
 - 发生时间下界 = `server_time - 48h`，**严格早于**才禁用；48 小时整可选。日期用 `disableDate` 整日禁、当天用 `disableTime` 按时分秒禁，`onChange` 再兜底校验一次。
 - 未到达阶段点击调用 `GET /api/sales/leads/{id}/stage-check?target_seq=N`，返回缺失前置条件并在浮层列出。
+- 页头超时标记：`serverTime > nextFollowDeadline` 时渲染红色徽标「已超时 N 小时」（`floor` 取整小时，不足 1 小时为「已超时 1 小时内」），时间口径只用 `lead.serverTime`，不读本机时钟。
 - 公海线索在数据映射层调用 `maskPhone`，渲染层只拿到 `****5678`，页面上只有「领取」。
 
 ## 截图
 
-`docs/screens/` 下 7 张：tab-timeline、tab-visits、tab-quotes、tab-owner-log、follow-drawer、stage-check、public-pool。
+`docs/screens/` 下 8 张：tab-timeline、tab-visits、tab-quotes、tab-owner-log、follow-drawer、stage-check、public-pool、overdue-badge。
 截图由 Playwright 加载 `vite build` 产物真实渲染，viewport 1280x900，deviceScaleFactor 2。

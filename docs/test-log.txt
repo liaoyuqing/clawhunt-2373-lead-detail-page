@@ -5,27 +5,30 @@
  ✓ src/__tests__/mask-phone.test.ts > maskPhone 严格校验：整串必须是 11 位大陆手机号 > 15 位脏串整体打码，不露出尾号
  ✓ src/__tests__/mask-phone.test.ts > maskPhone 严格校验：整串必须是 11 位大陆手机号 > 带 +86 前缀与分隔符的号码归一后保留后 4 位
  ✓ src/__tests__/mask-phone.test.ts > maskPhone 严格校验：整串必须是 11 位大陆手机号 > 夹带文字的非法输入整体打码
+ ✓ src/__tests__/ac5-overdue.test.tsx > AC5 页头超时标记（按服务器时间计算） > 超时 5 小时：渲染红色徽标「已超时 5 小时」
+ ✓ src/__tests__/ac5-overdue.test.tsx > AC5 页头超时标记（按服务器时间计算） > 未超时（时限等于服务器时间）：不渲染徽标
+ ✓ src/__tests__/ac5-overdue.test.tsx > AC5 页头超时标记（按服务器时间计算） > 超时不足 1 小时（差 30 分钟）：渲染「已超时 1 小时内」
  ✓ src/__tests__/ac4-public-pool.test.tsx > AC4 公海线索详情页手机号只显示后 4 位且有「领取」按钮 > maskPhone 保留后 4 位
  ✓ src/__tests__/ac4-public-pool.test.tsx > AC4 公海线索详情页手机号只显示后 4 位且有「领取」按钮 > 公海页显示 ****5678，且正文不含完整号码
  ✓ src/__tests__/ac4-public-pool.test.tsx > AC4 公海线索详情页手机号只显示后 4 位且有「领取」按钮 > 公海页只有「领取」按钮，不渲染跟进/报价等 Tab
+ ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 给定初始 stage-check(目标第 4 阶段) 时 Popover 列出两条缺失条件
+ ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 4 字时出现提示，且保存按钮仍可用（不阻止提交） 447ms
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 下界为 server_time 前 48 小时
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 49 小时前的日期时间不可选；48 小时整可选（严格早于才禁）
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 下界之前的日期（跨日/跨月）整日禁用
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 下界当天按 10:00 限制时分秒：早于 10 点的小时禁用，10 点及之后可用
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 非下界当天的日期不额外限制时分
- ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 抽屉内发生时间选择器默认值为服务器当前时间，并带 48 小时说明 303ms
+ ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 抽屉内发生时间选择器默认值为服务器当前时间，并带 48 小时说明
  ✓ src/__tests__/ac2-time-limit.test.tsx > AC2 发生时间选择器无法选择 48 小时之前的时间 > 抽屉初始发生时间为服务器当前时间且未触发下界拒绝
- ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 给定初始 stage-check(目标第 4 阶段) 时 Popover 列出两条缺失条件
  ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 点击未到达的第 4 阶段触发 stage-check 并弹出 Popover
- ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 4 字时出现提示，且保存按钮仍可用（不阻止提交） 555ms
  ✓ src/__tests__/ac3-stage-check.test.tsx > AC3 点击未到达的阶段时 Popover 列出缺失的前置条件 > 点击已完成阶段不弹出缺失条件 Popover
- ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 边界：9 字仍提示，10 字提示消失（严格小于 10） 771ms
+ ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 边界：9 字仍提示，10 字提示消失（严格小于 10） 514ms
  ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 纯空格 trim 后为 0 字，仍显示提示
- ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 提交回调携带 effective 标记：4 字为 false、10 字为 true，两者都允许提交 614ms
+ ✓ src/__tests__/ac1-follow-hint.test.tsx > AC1 跟进内容少于 10 字时抽屉内显示「不计入有效跟进」提示 > 提交回调携带 effective 标记：4 字为 false、10 字为 true，两者都允许提交 578ms
 
- Test Files  5 passed (5)
-      Tests  21 passed (21)
-   Start at  12:39:43
-   Duration  39.61s (transform 21.01s, setup 4.46s, collect 119.51s, tests 3.29s, environment 14.85s, prepare 805ms)
+ Test Files  6 passed (6)
+      Tests  24 passed (24)
+   Start at  14:45:53
+   Duration  28.78s (transform 16.79s, setup 1.70s, collect 105.29s, tests 2.68s, environment 7.84s, prepare 1.33s)
 
 

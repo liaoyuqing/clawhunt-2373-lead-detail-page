@@ -79,8 +79,8 @@ export interface LeadDetail {
   serverTime: string;
   /** 距回收剩余天数（由 server 判定，前端据此展示） */
   recycleInDays: number;
-  /** 超时小时数，> 0 表示 overdue，红色「已超时 X 小时」 */
-  overdueHours: number;
+  /** 下次跟进时限（ISO）。serverTime 晚于它即为超时，红色「已超时 X 小时」 */
+  nextFollowDeadline: string;
   currentStageSeq: number;
   /** 当前阶段已停留分钟数 */
   stageStayMinutes: number;

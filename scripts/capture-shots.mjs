@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 证据截图重出脚本（可选工具，不属于标准复现链，不参与任何 AC 判定）。
 //
-// 作用：把 dist/ 里已经构建好的页面用真实 Chromium 渲染成 7 张 PNG，
+// 作用：把 dist/ 里已经构建好的页面用真实 Chromium 渲染成 8 张 PNG，
 //      对应 docs/screens/ 与 evidence/ 下的同名文件。
 // 依赖：playwright-core + 本机 Chromium（**不在 package.json 的 dependencies / devDependencies 里**）。
 //      需要重出截图时自行安装：npm install --no-save playwright-core
@@ -91,7 +91,7 @@ function startServer(rootDir, port, host) {
   });
 }
 
-// 7 个画面：默认时间线页 + 另外三个 Tab + 写跟进抽屉 + 阶段条件浮层 + 公海线索
+// 8 个画面：默认时间线页 + 另外三个 Tab + 写跟进抽屉 + 阶段条件浮层 + 公海线索 + 超时标记
 const SHOTS = [
   { file: 'tab-timeline.png', q: '' },
   { file: 'tab-visits.png', q: '?tab=visits' },
@@ -100,6 +100,7 @@ const SHOTS = [
   { file: 'follow-drawer.png', q: '?drawer=1' },
   { file: 'stage-check.png', q: '?stage=4' },
   { file: 'public-pool.png', q: '?lead=L-2026-0112' },
+  { file: 'overdue-badge.png', q: '?lead=L-2026-0099' },
 ];
 
 async function main() {
