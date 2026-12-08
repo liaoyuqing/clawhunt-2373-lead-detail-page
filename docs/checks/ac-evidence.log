@@ -17,3 +17,4 @@ AC3 | 点击已完成阶段 | 不弹缺失条件 | stage-popover-2 不存在 | s
 AC4 | 公海手机号展示 | 仅后 4 位 ****5678 | pub-phone 文本 === ****5678 | docs/screens/public-pool.png
 AC4 | 页面是否泄漏完整号码 | 不含 13700005678 | document.body.textContent 不含完整号码 | src/__tests__/ac4-public-pool.test.tsx PASS
 AC4 | 公海按钮 | 有且只有「领取」 | 单个「领取」按钮，无 Tab / 时间线 | docs/screens/public-pool.png
+AC4 | maskPhone 长度校验 | 15 位脏串输出 **** | **** | src/__tests__/mask-phone.test.ts
